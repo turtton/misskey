@@ -574,4 +574,5 @@ export const PRELOADED_CONTEXTS: Record<string, JsonLd> = {
 	'https://w3id.org/identity/v1': id_v1,
 	'https://w3id.org/security/v1': security_v1,
 	'https://www.w3.org/ns/activitystreams': activitystreams,
+	'https://www.w3.org/ns/activitystreams#': activitystreams,
 };

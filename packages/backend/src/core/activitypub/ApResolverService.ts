@@ -137,8 +137,8 @@ export class Resolver {
 
 		if (
 			Array.isArray(object['@context']) ?
-				!(object['@context'] as unknown[]).includes('https://www.w3.org/ns/activitystreams') :
-				object['@context'] !== 'https://www.w3.org/ns/activitystreams'
+				!(object['@context'] as unknown[]).some(c => c === 'https://www.w3.org/ns/activitystreams' || c === 'https://www.w3.org/ns/activitystreams#') :
+				(object['@context'] !== 'https://www.w3.org/ns/activitystreams' && object['@context'] !== 'https://www.w3.org/ns/activitystreams#')
 		) {
 			throw new IdentifiableError('72180409-793c-4973-868e-5a118eb5519b', 'invalid response');
 		}
